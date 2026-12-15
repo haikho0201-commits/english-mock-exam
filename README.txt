@@ -1,17 +1,63 @@
-ENGLISH MOCK EXAM – HƯỚNG DẪN SỬ DỤNG
+ENGLISH MOCK EXAM - THI THỬ TIẾNG ANH LỚP 9
 
-1. Giải nén file ZIP.
-2. Mở index.html bằng Chrome/Edge để dùng trực tiếp. Nếu trình duyệt chặn phát MP3 khi mở file, chạy máy chủ cục bộ:
-   - Mở Terminal/CMD tại thư mục đã giải nén
-   - Chạy: python -m http.server 8000
-   - Mở http://localhost:8000
-3. Đề gốc HSG Tiếng Anh 9 TP.HCM 2025–2026 đã được nạp sẵn. Hai tệp Part 1.mp3 và Part 2.mp3 là âm thanh gốc từ ZIP người dùng gửi.
-4. Tạo đề mới: vào Quản lý đề thi → đăng nhập quản trị bằng mật khẩu demo admin123 → nhập thông tin đề → thêm phần thi → thêm câu hỏi/đáp án → Lưu đề thi.
-5. Kết quả được lưu trong LocalStorage của trình duyệt. Có thể xuất từng kết quả thành CSV.
-6. Chấm điểm: đáp án trắc nghiệm/điền từ được so khớp tự động. Câu nhiều chỗ trống nhập các đáp án theo thứ tự, ngăn cách bằng dấu |. Các câu viết lại câu được so sánh với đáp án mẫu; câu đúng nhưng diễn đạt khác có thể bị đánh dấu sai và cần giáo viên kiểm tra.
+1. Chạy thử trên máy
+- Mở index.html bằng Chrome hoặc Edge.
+- Nếu trình duyệt không phát MP3 khi mở trực tiếp, mở Terminal tại thư mục này và chạy:
+  python -m http.server 8000
+- Truy cập http://localhost:8000
 
-LƯU Ý KỸ THUẬT
-- Đây là bản chạy cục bộ (HTML/CSS/JavaScript), không cần cài database hay PHP.
-- Đề thi và kết quả lưu trên chính trình duyệt/máy tính; xóa dữ liệu trình duyệt có thể làm mất dữ liệu.
-- Mật khẩu admin123 chỉ phục vụ demo, không phải bảo mật thực tế.
-- Các câu hỏi trắc nghiệm trong tài liệu nguồn không có toàn bộ phương án A/B/C/D được trích vào giao diện; phần này nhập chữ cái đáp án theo answer key. Bạn có thể bổ sung phương án qua công cụ tạo đề.
+2. Deploy miễn phí bằng GitHub Pages
+- Tạo repository GitHub mới và chọn Public.
+- Tải lên NỘI DUNG bên trong thư mục english-mock-exam vào thư mục gốc của repository.
+  index.html phải nằm cùng cấp với thư mục assets, hai file MP3, các file PDF/DOCX và README.txt.
+- Tải lên bằng nút Add file > Upload files trên GitHub, hoặc chạy các lệnh sau trong thư mục website:
+  git init
+  git add .
+  git commit -m "Add English mock exam website"
+  git branch -M main
+  git remote add origin https://github.com/<ten-tai-khoan>/<ten-repository>.git
+  git push -u origin main
+- Trên GitHub, mở Settings > Pages.
+- Trong Build and deployment, chọn Deploy from a branch.
+- Chọn branch main và folder /(root), sau đó nhấn Save.
+- Chờ GitHub hoàn tất deploy. Link website sẽ có dạng:
+  https://<ten-tai-khoan>.github.io/<ten-repository>/
+- Nếu repository có tên <ten-tai-khoan>.github.io, link thường là:
+  https://<ten-tai-khoan>.github.io/
+- Mỗi lần cập nhật source, push commit mới; GitHub Pages sẽ deploy lại.
+
+3. Quản lý đề thi
+- Mở tab Quản trị và nhập mật khẩu mặc định admin123.
+- Tạo đề, chọn nhóm Listening/Reading/Writing, thêm phần thi và câu hỏi.
+- Có thể thêm đáp án, điểm, lựa chọn trắc nghiệm, nội dung bài đọc, hình ảnh và file nghe MP3.
+- Nút Xem trước để kiểm tra đề trước khi lưu.
+- Đề gốc được giữ nguyên; muốn chỉnh sửa đề gốc, chọn Sao chép để chỉnh sửa.
+
+4. Làm bài và xem kết quả
+- Chọn đề, tìm theo tên/chủ đề hoặc lọc theo chủ đề và mức độ, sau đó nhấn Bắt đầu thi.
+- Dùng danh sách số câu để di chuyển; câu đã làm được tô màu.
+- Hết giờ, hệ thống tự động nộp. Nếu còn câu trống, hệ thống sẽ hỏi xác nhận trước khi nộp.
+- Câu có đáp án xác định được chấm tự động. Câu viết tự do và câu thiếu đáp án được hiện đáp án tham khảo nếu có, không bị tính là sai.
+- Lịch sử, điểm và câu trả lời được lưu trong LocalStorage. File MP3/hình ảnh tải lên được lưu bằng IndexedDB để tránh giới hạn dung lượng LocalStorage.
+
+5. Nội dung, kiểm tra và giới hạn
+- Thư viện hiện có đề HSG Tiếng Anh 9 TP.HCM 2025-2026 và đề HSG lớp 9 tỉnh Ninh Bình 2021-2022.
+- Đề Ninh Bình được đối chiếu với PDF đề thi và đáp án; ba bài nghe Part 1/2/3 được gắn với đúng phần thi.
+- Đề Ninh Bình có 13 điểm được chấm tự động; 5 điểm viết tự luận được hiển thị để học sinh tự đối chiếu.
+- Đáp án Listening Part 1 của đề TP.HCM đã được sửa theo answer key gốc; không thay đổi file nghe của hai đề.
+- Guided Cloze chỉ hiển thị lựa chọn có trong tài liệu. Các lựa chọn không có trong bản gốc được ghi chú, không tự tạo.
+- Phần Sentence Transformation là bài viết tự do: website hiển thị đáp án tham khảo để học sinh tự đối chiếu, không chấm máy.
+- Không cần đăng ký/đăng nhập học sinh. Đây là website tĩnh; đề do quản trị viên tạo bằng giao diện và kết quả chỉ nằm trên trình duyệt hiện tại, không tự động đồng bộ sang máy khác.
+- Để hiển thị đề mới cho tất cả người truy cập, cập nhật assets/exam-data.js trong source và push lại lên GitHub.
+- Mật khẩu admin123 chỉ là lớp chặn giao diện phía trình duyệt, không phải bảo mật thực sự. Không đưa thông tin bí mật vào mã nguồn công khai.
+
+CẤU TRÚC THƯ MỤC
+index.html                 Trang web gốc của GitHub Pages
+assets/style.css           Giao diện responsive
+assets/app.js              Làm bài, chấm điểm, quản trị và lưu trữ
+assets/exam-data.js        Dữ liệu đề thi HSG TP.HCM
+assets/ninh-binh-2021-22.js Dữ liệu đề thi HSG Ninh Bình
+Part 1.mp3, Part 2.mp3     Audio gốc
+De_NinhBinh/                PDF đề/đáp án và ba file MP3 Ninh Bình
+de-thi-chinh-thuc.*        Đề thi gốc PDF/DOCX
+dap-an.*                   Đáp án gốc PDF/DOCX
